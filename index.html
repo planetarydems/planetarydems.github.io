@@ -256,20 +256,21 @@
     <p class="eyebrow">Data access</p>
     <h2>Reading subsets of the COG</h2>
     <p class="lede">MESA is distributed as a single 1.4 TB Cloud-Optimized GeoTIFF (COG). Subsets are read with HTTP range requests in GDAL, rasterio, or rioxarray. Only the 512 × 512 pixel tiles that intersect the requested area are transferred. In a test, ~12 MB were transferred for a 35 × 30 km subset at Jezero crater.</p>
-    <div class="callout"><b>Hosting in preparation.</b> The files will be in the public bucket <code>s3://planetarydems</code> (AWS region us-west-2), under <code>mars/mesa/v1/</code>, in the Registry of Open Data on AWS. No AWS account is needed to read them. The addresses below and the download button are active once the bucket is open. The code was tested on a subset with the same file layout.</div>
+    <p class="lede hosted" style="font-size:15px"><b>Hosted on AWS.</b> The files are in the public bucket <code>s3://planetarydems</code> (AWS region us-west-2), under <code>mars/mesa/v1/</code>, through the AWS Open Data Sponsorship Program. No AWS account is needed. The HTTPS address of each file is <code>https://<wbr>planetarydems.s3.us-west-2.amazonaws.com/<wbr>mars/<wbr>mesa/<wbr>v1/</code> followed by the path in the table. Every file is described in the bucket <a href="https://planetarydems.s3.us-west-2.amazonaws.com/README.txt">README</a>.</p>
 
     <p class="lede" style="font-size:15px">The four products are defined on one grid (global equirectangular, Mars sphere). Resampling is not required to overlay them.</p>
     <div class="files products">
       <table>
         <thead><tr><th>Product</th><th>Content</th><th>Grid and format</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td><b>MESA DEM</b><br><code>dem/<wbr>mesa_mars_dem_18m_v1.tif</code></td><td>Elevation in meters above the MOLA areoid (the PEDR height convention), float32, nodata −9999</td><td>1,185,494 × 592,747 pixels at 18 m. One lossless COG, ~1.4 TB</td><td><span class="pill">Coming soon</span></td></tr>
-          <tr><td><b>Mask</b><br><code>dem/<wbr>mesa_mars_dem_18m_v1_mask.tif</code></td><td>0 = predicted from CTX, 1 = infilled by the inpainting network, 2 = short bridge or seam replacement (MOLA-guided, up to 180 m), 3 = MOLA fill with matched edges, 255 = nodata</td><td>Same grid. uint8 COG, 1.2 GB</td><td><span class="pill">Coming soon</span></td></tr>
-          <tr><td><b>Uncertainty map</b><br><code>uncertainty/<wbr>mesa_mars_uncertainty_median_m_v1.tif</code></td><td>Expected error of each pixel in meters, from the median error of test pixels with the same slope, local incidence, and distance to the nearest laser shot. Infilled pixels are assigned by distance to the nearest predicted pixel. A class raster accompanies the map (<code>mesa_mars_uncertainty_class_v1.tif</code>: reliable &lt;10 m, caution 10–25 m, unreliable ≥25 m, and infilled).</td><td>Same grid. float32 COG, 144 GB</td><td><span class="pill">Coming soon</span></td></tr>
-          <tr><td><b>CTX image mosaic</b><br><code>ctx_image/<wbr>mesa_ctx_image_6m_v1.tif</code></td><td>8-bit CTX image. Each pixel is taken from the registered image that dominates the DEM at that location.</td><td>DEM grid at one third of the pixel size (6 m, 3 × 3 per DEM pixel). One lossless COG, ~4.2 TB</td><td><span class="pill">Coming soon</span></td></tr>
+          <tr><td><b>MESA DEM</b><br><code>dem/<wbr>mesa_mars_dem_18m_v1.tif</code></td><td>Elevation in meters above the MOLA areoid (the PEDR height convention), float32, nodata −9999</td><td>1,185,494 × 592,747 pixels at 18 m. One lossless COG, ~1.4 TB</td><td><span class="pill">Available</span></td></tr>
+          <tr><td><b>Mask</b><br><code>dem/<wbr>mesa_mars_dem_18m_v1_mask.tif</code></td><td>0 = predicted from CTX, 1 = infilled by the inpainting network, 2 = short bridge or seam replacement (MOLA-guided, up to 180 m), 3 = MOLA fill with matched edges, 255 = nodata</td><td>Same grid. uint8 COG, 1.2 GB</td><td><span class="pill">Available</span></td></tr>
+          <tr><td><b>Uncertainty map</b><br><code>uncertainty/<wbr>mesa_mars_uncertainty_median_m_v1.tif</code></td><td>Expected error of each pixel in meters, from the median error of test pixels with the same slope, local incidence, and distance to the nearest laser shot. Infilled pixels are assigned by distance to the nearest predicted pixel. A class raster accompanies the map (<code>mesa_mars_uncertainty_class_v1.tif</code>: reliable &lt;10 m, caution 10–25 m, unreliable ≥25 m, and infilled).</td><td>Same grid. float32 COG, 144 GB</td><td><span class="pill">Available</span></td></tr>
+          <tr><td><b>CTX image mosaic</b><br><code>ctx_image/<wbr>mesa_ctx_image_6m_v1.tif</code></td><td>8-bit CTX image. Each pixel is taken from the registered image that dominates the DEM at that location.</td><td>DEM grid at one third of the pixel size (6 m, 3 × 3 per DEM pixel). One lossless COG, ~4.2 TB</td><td><span class="pill">Available</span></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="lede" style="font-size:15px">The bucket also holds the DEM flags (<code>dem/<wbr>mesa_mars_dem_18m_v1_flags.tif</code>), the 90th-percentile error and the seam flags of the uncertainty layer (<code>uncertainty/</code>), the footprints of the 57,945 image placements (<code>footprints/</code>), a STAC catalog (<code>stac/<wbr>catalog.json</code>), and SHA-256 checksums (<code>checksums/<wbr>SHA256SUMS</code>). The full listing is returned by <code>aws s3 ls --no-sign-request --recursive s3://planetarydems/<wbr>mars/<wbr>mesa/<wbr>v1/</code>.</p>
     <dl class="grid-facts">
       <div><dt>Grid</dt><dd>Simple cylindrical on the Mars sphere, R = 3,396,190 m, centered on 0° longitude</dd></div>
       <div><dt>Size</dt><dd>1,185,494 × 592,747 pixels of 18 m at the equator, edges on ±180° and ±90°</dd></div>
@@ -399,7 +400,7 @@
       <div class="panel"><b>License</b><p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. MESA is a derived product made at MIT. The input data (MRO CTX images, MOLA altimetry) are NASA Planetary Data System products in the public domain.</p></div>
     </div>
   </section>
-  <footer>CTX images: NASA/JPL/Malin Space Science Systems. MOLA: NASA/GSFC. HiRISE DEMs: NASA/JPL/University of Arizona. · <a href="contributors.html">Contributors</a> · <a href="contributors.html#acknowledgments">Acknowledgments</a> · planetarydems.org</footer>
+  <footer>CTX images: NASA/JPL/Malin Space Science Systems. MOLA: NASA/GSFC. HiRISE DEMs: NASA/JPL/University of Arizona. Hosting: AWS Open Data Sponsorship Program. · <a href="contributors.html">Contributors</a> · <a href="contributors.html#acknowledgments">Acknowledgments</a> · planetarydems.org</footer>
 </main>
 
 <script type="module">
@@ -408,7 +409,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202611180853';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202611251400';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
@@ -636,7 +637,7 @@ document.addEventListener('click', async (e) => {
 });
 
 // ---------------- download for GIS ----------------
-const DATA = window.MESA_DATA_URLS || { dem: DEM, mask: MASK, live: false };    // live = the COGs are hosted with CORS
+const DATA = window.MESA_DATA_URLS || { dem: DEM, mask: MASK, live: true };    // live = the COGs are hosted with CORS (bucket open 2026-11-25)
 const dlBtn = $('dl'), dlStatus = $('dl-status');
 const loadScript = (src) => new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(new Error(`could not load ${src}`)); document.head.appendChild(el); });
 function dlState() {
