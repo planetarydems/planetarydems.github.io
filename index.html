@@ -476,7 +476,7 @@
     <h2>Citation and license</h2>
     <div class="cite">
       <div class="panel"><b>Paper</b><p>In preparation.</p></div>
-      <div class="panel"><b>Code and model</b><p>To be released with the paper in the planetarydems organization on GitHub.</p></div>
+      <div class="panel"><b>Code and model</b><p>The source code and trained model weights are at <a href="https://github.com/planetarydems/mesa">github.com/planetarydems/mesa</a> under the MIT License. Version 1.0.0 is archived on Zenodo, <a href="https://doi.org/10.5281/zenodo.24697130">doi.org/10.5281/zenodo.24697130</a>.</p></div>
       <div class="panel"><b>License</b><p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. MESA is a derived product made at MIT. The input data (MRO CTX images, MOLA altimetry) are NASA Planetary Data System products in the public domain.</p></div>
     </div>
   </section>
@@ -489,7 +489,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202611300910';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202611301817';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
