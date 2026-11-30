@@ -185,6 +185,18 @@
   .recipe { min-width: 0; }
   .recipe h4 { font: 700 16px/1.3 var(--display); font-stretch: 110%; margin: 0 0 4px; }
   .recipe p { margin: 0 0 10px; color: var(--ink2); font-size: 14.5px; }
+  h3.method { display: flex; align-items: center; gap: 12px; font-size: 23px; margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+  .mnum { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 700 15px/1 var(--body); font-stretch: 100%; }
+  .best { max-width: 72ch; margin: 10px 0 0; color: var(--ink2); font-size: 15px; }
+  .best b { color: var(--ink); }
+  h4.sub { font: 700 17px/1.3 var(--display); font-stretch: 110%; margin: 28px 0 0; }
+  .methods table { min-width: 680px; }
+  .methods td:first-child { width: 26%; }
+  .methods td:first-child a { color: var(--ink); }
+  .methods .tool { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  code.nw { white-space: nowrap; }
+  .sizes { max-width: 720px; }
+  .sizes table { min-width: 520px; }
   .notes { margin: 18px 0 0; padding-left: 20px; max-width: 80ch; color: var(--ink2); }
   .notes li { margin: 6px 0; }
   .ovr { margin-top: 10px; overflow-x: auto; }
@@ -254,8 +266,18 @@
 <main class="wrap">
   <section class="read" id="data">
     <p class="eyebrow">Data access</p>
-    <h2>Reading subsets of the COG</h2>
-    <p class="lede">MESA is distributed as a single 1.4 TB Cloud-Optimized GeoTIFF (COG). Subsets are read with HTTP range requests in GDAL, rasterio, or rioxarray. Only the 512 × 512 pixel tiles that intersect the requested area are transferred. In a test, ~12 MB were transferred for a 35 × 30 km subset at Jezero crater.</p>
+    <h2>Getting the data</h2>
+    <p class="lede">MESA version 1 is distributed as Cloud-Optimized GeoTIFFs (COGs) in a public AWS bucket. No AWS account is needed. Three methods of access are described below.</p>
+    <div class="files methods">
+      <table>
+        <thead><tr><th>Method</th><th>Most useful for</th><th>Requirements</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#get-web"><b>1. Download from this page</b></a><span class="tool">area selector and ZIP download</span></td><td><b>Small areas</b>, up to 800 MB of data (~250 × 250 km at 18 m near the equator). Larger areas at coarser pixel sizes.</td><td>A web browser. QGIS or ArcGIS to view the files.</td></tr>
+          <tr><td><a href="#get-stream"><b>2. Stream with code</b></a><span class="tool">rioxarray, rasterio, GDAL, QGIS</span></td><td><b>Small areas</b> in a script or notebook. Only the tiles inside the area are transferred. Large regions at coarser pixel sizes, from the overviews.</td><td>Python with rioxarray, or GDAL. QGIS for streaming without code.</td></tr>
+          <tr><td><a href="#get-cli"><b>3. Bulk download</b></a><span class="tool">AWS command line</span></td><td><b>Large areas and whole files</b>: the full DEM, the uncertainty map, the CTX image mosaic, or whole folders, for work offline.</td><td>The AWS Command Line Interface (AWS CLI), <a href="#get-cli-install">installed as below</a>. Disk space: 1.4 TB for the DEM.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <p class="lede hosted" style="font-size:15px"><b>Hosted on AWS.</b> The files are in the public bucket <code>s3://planetarydems</code> (AWS region us-west-2), under <code>mars/mesa/v1/</code>, through the AWS Open Data Sponsorship Program. No AWS account is needed. The HTTPS address of each file is <code>https://<wbr>planetarydems.s3.us-west-2.amazonaws.com/<wbr>mars/<wbr>mesa/<wbr>v1/</code> followed by the path in the table. Every file is described in the bucket <a href="https://planetarydems.s3.us-west-2.amazonaws.com/README.txt">README</a>.</p>
 
     <p class="lede" style="font-size:15px">The four products are defined on one grid (global equirectangular, Mars sphere). Resampling is not required to overlay them.</p>
@@ -270,7 +292,7 @@
         </tbody>
       </table>
     </div>
-    <p class="lede" style="font-size:15px">The bucket also holds the DEM flags (<code>dem/<wbr>mesa_mars_dem_18m_v1_flags.tif</code>), the 90th-percentile error and the seam flags of the uncertainty layer (<code>uncertainty/</code>), the footprints of the 57,945 image placements (<code>footprints/</code>), a STAC catalog (<code>stac/<wbr>catalog.json</code>), and SHA-256 checksums (<code>checksums/<wbr>SHA256SUMS</code>). The full listing is returned by <code>aws s3 ls --no-sign-request --recursive s3://planetarydems/<wbr>mars/<wbr>mesa/<wbr>v1/</code>.</p>
+    <p class="lede" style="font-size:15px">The bucket also holds the DEM flags (<code>dem/<wbr>mesa_mars_dem_18m_v1_flags.tif</code>), the 90th-percentile error and the seam flags of the uncertainty layer (<code>uncertainty/</code>), the footprints of the 57,945 image placements (<code>footprints/</code>), a STAC catalog (<code>stac/<wbr>catalog.json</code>), and SHA-256 checksums (<code>checksums/<wbr>SHA256SUMS</code>). Every folder is listed on the <a href="https://planetarydems.s3.us-west-2.amazonaws.com/index.html">bucket browse page</a> and with <code>aws s3 ls</code> (Method 3).</p>
     <dl class="grid-facts">
       <div><dt>Grid</dt><dd>Simple cylindrical on the Mars sphere, R = 3,396,190 m, centered on 0° longitude</dd></div>
       <div><dt>Size</dt><dd>1,185,494 × 592,747 pixels of 18 m at the equator, edges on ±180° and ±90°</dd></div>
@@ -278,7 +300,10 @@
       <div><dt>Layout</dt><dd>512 × 512 tiles, DEFLATE compression, 12 overview levels with 36 m to 74 km pixels</dd></div>
     </dl>
 
-    <h3>1. Select an area</h3>
+
+    <h3 class="method" id="get-web"><span class="mnum">1</span>Download from this page</h3>
+    <p class="best"><b>Most useful for small areas.</b> The subset is cut from the COG in the web browser and saved as GeoTIFFs for QGIS or ArcGIS. Command-line tools are not required.</p>
+    <h4 class="sub">Select an area and download</h4>
     <div class="builder">
       <div class="panel">
         <label for="preset">Preset site</label>
@@ -295,14 +320,15 @@
       </div>
       <div class="panel dl">
         <h4>Download for QGIS or ArcGIS</h4>
-        <p>The ZIP contains the DEM and the mask of the selected area as GeoTIFFs, each with a world file (<code>.tfw</code>) and a projection file (<code>.prj</code>). The subset is cut from the COG in the web browser. Command-line tools are not required.</p>
+        <p>The ZIP contains the DEM and the mask of the selected area as GeoTIFFs, each with a world file (<code>.tfw</code>) and a projection file (<code>.prj</code>).</p>
         <button class="btn-dl" id="dl" type="button">Download GeoTIFF (ZIP)</button>
         <p class="dl-status" id="dl-status" aria-live="polite"></p>
-        <p class="small">Browser downloads are limited to 800 MB of raw data. Larger areas are read in QGIS (step 3) or Python (step 4).</p>
+        <p class="small">Browser downloads are limited to 800 MB of raw data. Larger areas are streamed with code or QGIS (<a href="#get-stream">Method 2</a>) or downloaded in full with the AWS command line (<a href="#get-cli">Method 3</a>).</p>
       </div>
     </div>
 
-    <h3>2. Open the DEM in a GIS</h3>
+
+    <h4 class="sub">Open the download in a GIS</h4>
     <div class="guide">
       <div class="steps">
         <h4>QGIS <span class="pill">free, qgis.org</span></h4>
@@ -327,8 +353,37 @@
       </div>
     </div>
 
-    <h3>3. Larger areas: stream the COG in QGIS</h3>
-    <p class="lede" style="font-size:15px">Areas beyond the browser limit are read directly from the COG in QGIS. Only the tiles in view are transferred.</p>
+
+    <h3 class="method" id="get-stream"><span class="mnum">2</span>Stream with code</h3>
+    <p class="best"><b>Most useful for small areas in a script or notebook.</b> Subsets are read with HTTP range requests in rioxarray, rasterio, or GDAL. Only the 512 × 512 pixel tiles that intersect the requested area are transferred. In a test, ~12 MB were transferred for a 35 × 30 km subset at Jezero crater. The area in the code is the one selected in Method 1.</p>
+    <p class="small">Installation: <code>pip install rioxarray</code> or <code>conda install -c conda-forge rioxarray</code>. rasterio is installed with rioxarray. The GDAL command-line tools are installed with <code>conda install -c conda-forge gdal</code>.</p>
+    <div style="margin-top:14px"></div>
+    <div class="code">
+      <div class="head">
+        <div class="seg light" id="c-lang" role="group" aria-label="Tool"><button data-v="rioxarray" aria-pressed="true">rioxarray</button><button data-v="rasterio" aria-pressed="false">rasterio</button><button data-v="gdal" aria-pressed="false">GDAL command line</button></div>
+        <button class="copy" data-target="code-main">Copy</button>
+      </div>
+      <pre id="code-main"></pre>
+    </div>
+
+
+    <h4 class="sub">Further examples</h4>
+    <div class="recipes">
+      <div class="recipe"><h4>Large regions from overviews</h4><p>The same surface is stored at coarser pixel spacing in 12 overview levels. At level 3 (288 m pixels), a 30° × 30° region is ~6,200 pixels across.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-ovr">Copy</button></div><pre id="r-ovr"></pre></div>
+        <div class="ovr"><table><thead><tr><th>overview_level</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">7</th><th class="n">9</th><th class="n">11</th></tr></thead>
+          <tbody><tr><td>pixel</td><td class="n">36 m</td><td class="n">72 m</td><td class="n">144 m</td><td class="n">288 m</td><td class="n">576 m</td><td class="n">1.2 km</td><td class="n">4.6 km</td><td class="n">18 km</td><td class="n">74 km</td></tr></tbody></table></div>
+      </div>
+      <div class="recipe"><h4>Infilled pixels</h4><p>2.3% of the surface is infilled, in areas without usable CTX images. Infilled pixels are suitable for context. They are unsuitable for measurements of small landforms.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-mask">Copy</button></div><pre id="r-mask"></pre></div></div>
+      <div class="recipe"><h4>Square pixels in meters</h4><p>Pixels of the global grid are elongated east–west away from the equator. Reprojection to a projection centered on the area is recommended before distances or slopes are measured.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-proj">Copy</button></div><pre id="r-proj"></pre></div></div>
+      <div class="recipe"><h4>HTTP read settings</h4><p>With these GDAL settings, the directory listing is skipped, requests for adjacent tiles are merged, and connections are reused.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-env">Copy</button></div><pre id="r-env"></pre></div></div>
+    </div>
+
+    <h4 class="sub">Streaming without code: QGIS</h4>
+    <p class="best">The COG is also read directly in QGIS. Only the tiles in view are transferred.</p>
     <div class="guide">
       <div class="steps">
         <ol>
@@ -345,29 +400,54 @@
       </div>
     </div>
 
-    <h3>4. Python and the command line</h3>
-    <div class="code">
-      <div class="head">
-        <div class="seg light" id="c-lang" role="group" aria-label="Tool"><button data-v="rioxarray" aria-pressed="true">rioxarray</button><button data-v="rasterio" aria-pressed="false">rasterio</button><button data-v="gdal" aria-pressed="false">GDAL command line</button></div>
-        <button class="copy" data-target="code-main">Copy</button>
+
+    <h3 class="method" id="get-cli"><span class="mnum">3</span>Bulk download with the AWS command line</h3>
+    <p class="best"><b>Most useful for large areas and whole files</b>, for work offline or on many areas. Each product is a single file that covers Mars. Files and folders are copied with the AWS Command Line Interface (AWS CLI), in parallel parts. Areas are cut from a downloaded file with the commands of Method 2, with the local file name in place of the web address.</p>
+
+    <h4 class="sub" id="get-cli-install">Install the AWS CLI <span class="pill">free</span></h4>
+    <div class="guide">
+      <div class="steps">
+        <ol>
+          <li>Run the commands for your system. The full instructions are in the <a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">AWS CLI installation guide</a>.</li>
+          <li>Open a new terminal and check the installation with <code class="nw">aws --version</code>.</li>
+          <li>AWS credentials and <code>aws configure</code> are not needed. Each command on this page includes <code class="nw">--no-sign-request</code>, for anonymous access.</li>
+        </ol>
+        <p class="small">Without the AWS CLI, single files are downloaded over HTTPS, for example with <code>curl -O</code> and the HTTPS address. Large files are copied faster with the AWS CLI.</p>
       </div>
-      <pre id="code-main"></pre>
+      <div class="code">
+        <div class="head"><div class="seg light" id="c-os" role="group" aria-label="Operating system"><button data-v="mac" aria-pressed="true">macOS</button><button data-v="linux" aria-pressed="false">Linux</button><button data-v="win" aria-pressed="false">Windows</button></div><button class="copy" data-target="cli-install">Copy</button></div>
+        <pre id="cli-install"></pre>
+      </div>
     </div>
 
-    <h3>5. Further examples</h3>
+    <h4 class="sub">Download</h4>
     <div class="recipes">
-      <div class="recipe"><h4>Large regions from overviews</h4><p>The same surface is stored at coarser pixel spacing in 12 overview levels. At level 3 (288 m pixels), a 30° × 30° region is ~6,200 pixels across.</p>
-        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-ovr">Copy</button></div><pre id="r-ovr"></pre></div>
-        <div class="ovr"><table><thead><tr><th>overview_level</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">7</th><th class="n">9</th><th class="n">11</th></tr></thead>
-          <tbody><tr><td>pixel</td><td class="n">36 m</td><td class="n">72 m</td><td class="n">144 m</td><td class="n">288 m</td><td class="n">576 m</td><td class="n">1.2 km</td><td class="n">4.6 km</td><td class="n">18 km</td><td class="n">74 km</td></tr></tbody></table></div>
-      </div>
-      <div class="recipe"><h4>Infilled pixels</h4><p>2.3% of the surface is infilled, in areas without usable CTX images. Infilled pixels are suitable for context. They are unsuitable for measurements of small landforms.</p>
-        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-mask">Copy</button></div><pre id="r-mask"></pre></div></div>
-      <div class="recipe"><h4>Square pixels in meters</h4><p>Pixels of the global grid are elongated east–west away from the equator. Reprojection to a projection centered on the area is recommended before distances or slopes are measured.</p>
-        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-proj">Copy</button></div><pre id="r-proj"></pre></div></div>
-      <div class="recipe"><h4>HTTP read settings</h4><p>With these GDAL settings, the directory listing is skipped, requests for adjacent tiles are merged, and connections are reused.</p>
-        <div class="code"><div class="head"><span></span><button class="copy" data-target="r-env">Copy</button></div><pre id="r-env"></pre></div></div>
+      <div class="recipe"><h4>List a folder</h4><p>File names and sizes. The folders are <code>dem/</code>, <code>uncertainty/</code>, <code>ctx_image/</code>, <code>footprints/</code>, <code>stac/</code>, <code>checksums/</code>, and <code>docs/</code>.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="cli-ls">Copy</button></div><pre id="cli-ls"></pre></div></div>
+      <div class="recipe"><h4>Download files</h4><p>Each file is saved in the current folder. The DEM is 1.4 TB. The mask is 1.2 GB.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="cli-cp">Copy</button></div><pre id="cli-cp"></pre></div></div>
+      <div class="recipe"><h4>Download a folder</h4><p>Folders are copied with <code>sync</code>. Files already downloaded are skipped when the command is run again. The footprints folder holds 3,242 files, 14.5 GB.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="cli-sync">Copy</button></div><pre id="cli-sync"></pre></div></div>
+      <div class="recipe"><h4>Check a download</h4><p>The SHA-256 checksum of every file is published in the bucket. The two values printed must match.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="cli-sum">Copy</button></div><pre id="cli-sum"></pre></div></div>
+      <div class="recipe"><h4>Cut a large area from the downloaded DEM</h4><p>Valles Marineris, 80° W to 40° W and 20° S to 0°: 131,722 × 65,861 pixels, 35 GB before compression.</p>
+        <div class="code"><div class="head"><span></span><button class="copy" data-target="cli-cut">Copy</button></div><pre id="cli-cut"></pre></div></div>
     </div>
+
+    <h4 class="sub">Download sizes and times</h4>
+    <div class="files sizes">
+      <table>
+        <thead><tr><th>File or folder</th><th class="n">Size</th><th class="n">At 100 Mbit/s</th><th class="n">At 1 Gbit/s</th></tr></thead>
+        <tbody>
+          <tr><td>Mask <code>dem/<wbr>mesa_mars_dem_18m_v1_mask.tif</code></td><td class="n">1.2 GB</td><td class="n">2 min</td><td class="n">10 s</td></tr>
+          <tr><td>Footprints folder <code>footprints/</code></td><td class="n">14.5 GB</td><td class="n">19 min</td><td class="n">2 min</td></tr>
+          <tr><td>Uncertainty folder <code>uncertainty/</code> (4 files)</td><td class="n">299 GB</td><td class="n">6.6 h</td><td class="n">40 min</td></tr>
+          <tr><td>DEM <code>dem/<wbr>mesa_mars_dem_18m_v1.tif</code></td><td class="n">1.4 TB</td><td class="n">31 h</td><td class="n">3.1 h</td></tr>
+          <tr><td>CTX image mosaic <code>ctx_image/<wbr>mesa_ctx_image_6m_v1.tif</code></td><td class="n">4.2 TB</td><td class="n">3.9 days</td><td class="n">9.4 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Times assume the full network rate for the whole transfer.</p>
     <ul class="notes">
       <li>Areas that cross 180° longitude are requested in two parts, one on each side.</li>
       <li>Data are available equatorward of ~88.6° latitude. Near the poles, subsets are selected by longitude and latitude and reprojected to polar stereographic.</li>
@@ -409,7 +489,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202611251400';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202611300910';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
@@ -505,7 +585,7 @@ const jez = presets.findIndex((p) => p.key === 'jezero');
 $('preset').value = jez >= 0 ? jez : 0;
 
 function hl(code, lang) {   // tiny highlighter: comments, strings, keywords, numbers
-  const kw = lang === 'sh' ? /\b(gdal_translate|export)\b/ : /\b(import|from|with|as|for|in|def|return|True|False|None)\b/;
+  const kw = lang === 'sh' ? /\b(gdal_translate|export|aws|curl|sudo|unzip|grep|sha256sum|msiexec\.exe)\b/ : /\b(import|from|with|as|for|in|def|return|True|False|None)\b/;
   const re = new RegExp(`(#[^\\n]*)|("(?:[^"\\\\]|\\\\.)*")|${kw.source}|(-?\\b\\d+(?:\\.\\d+)?\\b)`, 'g');
   let out = '', last = 0;
   for (const m of code.matchAll(re)) {
@@ -581,7 +661,7 @@ function estimate(b) {
   const raw = wpx * hpx * 4 / 1e6; b.raw = raw;
   let s = `<div class="big">~${size}</div><p>transferred for ${Math.round(wpx).toLocaleString()} × ${Math.round(hpx).toLocaleString()} pixels of ${18 * f} m, ${Math.round(km[0]).toLocaleString()} × ${Math.round(km[1]).toLocaleString()} km, ${tiles.toLocaleString()} tiles.</p>`;
   if (Math.abs(b.n) > 88.6 || Math.abs(b.s) > 88.6) s += '<p class="warn">Data are available equatorward of ~88.6° latitude.</p>';
-  if (raw > 800) s += '<p class="warn">The subset exceeds the 800 MB browser limit at this pixel size. A coarser pixel size, QGIS streaming (step 3), or Python (step 4) is recommended.</p>';
+  if (raw > 800) s += '<p class="warn">The subset exceeds the 800 MB browser limit at this pixel size. A coarser pixel size, streaming with code or QGIS (Method 2), or the AWS command line (Method 3) is recommended.</p>';
   return s;
 }
 const recipes = {
@@ -635,6 +715,53 @@ document.addEventListener('click', async (e) => {
   catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, press ⌘C'; }
   setTimeout(() => (b.textContent = 'Copy'), 1800);
 });
+
+// ---------------- AWS command line ----------------
+const S3 = 's3://planetarydems/mars/mesa/v1';
+const cliInstall = {
+  mac: `# macOS, for all users (asks for the administrator password)
+curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
+sudo installer -pkg AWSCLIV2.pkg -target /
+aws --version
+
+# Without administrator rights, the AWS install script installs for the current user:
+# curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash`,
+  linux: `# Linux x86_64 (on ARM, replace x86_64 with aarch64)
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+aws --version
+
+# Without administrator rights (for example on a cluster), replace the sudo line with:
+# ./aws/install -i ~/aws-cli -b ~/bin        # ~/bin must be on the PATH`,
+  win: `# Windows, in PowerShell, for all users (asks for administrator rights)
+msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
+
+# Without administrator rights, for the current user:
+# msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2-User.msi
+
+# Then open a new PowerShell window and check the installation:
+# aws --version`,
+};
+const cliBlocks = {
+  'cli-ls': `aws s3 ls --no-sign-request --human-readable ${S3}/dem/`,
+  'cli-cp': `aws s3 cp --no-sign-request ${S3}/dem/mesa_mars_dem_18m_v1_mask.tif .
+aws s3 cp --no-sign-request ${S3}/dem/mesa_mars_dem_18m_v1.tif .`,
+  'cli-sync': `aws s3 sync --no-sign-request ${S3}/footprints/ footprints/`,
+  'cli-sum': `aws s3 cp --no-sign-request ${S3}/checksums/SHA256SUMS .
+grep mesa_mars_dem_18m_v1_mask.tif SHA256SUMS     # published value
+sha256sum mesa_mars_dem_18m_v1_mask.tif           # value of the download
+# macOS: shasum -a 256 <file>    Windows: certutil -hashfile <file> SHA256`,
+  'cli-cut': `# Order for -projwin is west, north, east, south.
+gdal_translate -projwin_srs "+proj=longlat +R=3396190 +no_defs" \\
+  -projwin -80 0 -40 -20 \\
+  -co COMPRESS=DEFLATE -co PREDICTOR=3 -co TILED=YES -co BIGTIFF=YES \\
+  mesa_mars_dem_18m_v1.tif valles_marineris_mesa.tif`,
+};
+const showInstall = (os) => ($('cli-install').innerHTML = hl(cliInstall[os], 'sh'));
+seg('c-os', showInstall);
+showInstall('mac');
+for (const [id, t] of Object.entries(cliBlocks)) $(id).innerHTML = hl(t, 'sh');
 
 // ---------------- download for GIS ----------------
 const DATA = window.MESA_DATA_URLS || { dem: DEM, mask: MASK, live: true };    // live = the COGs are hosted with CORS (bucket open 2026-11-25)
