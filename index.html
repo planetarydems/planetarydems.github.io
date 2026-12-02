@@ -213,6 +213,7 @@
   figcaption { background: var(--surface); padding: 10px 14px 12px; font-size: 14px; color: var(--ink2); border-top: 1px solid var(--line); }
   .cite { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 18px; }
   .cite .panel p { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; }
+  .cite .panel p.ref { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--line, rgba(127,127,127,.35)); overflow-wrap: anywhere; }
   footer { margin-top: 64px; border-top: 1px solid var(--line); padding-block: 22px 40px; color: var(--muted); font-size: 13.5px; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 </style>
@@ -232,7 +233,7 @@
       <h1>MESA</h1>
       <p class="expansion">Mars Elevation from Shading and Altimetry</p>
       <p class="lead">A global digital elevation model of Mars on an 18 m grid. Elevation is predicted from the shading in 48,002 Context Camera (CTX) images with a neural network and leveled to MOLA laser altimetry.</p>
-      <div class="cta"><a class="btn primary" href="#data">Data access</a><a class="btn" href="#explore">Site gallery</a></div>
+      <div class="cta"><a class="btn primary" href="#data">Data access</a><a class="btn" href="#explore">Site gallery</a><a class="btn" href="https://doi.org/10.22541/essoar.15013216/v1">Preprint</a></div>
     </div></div>
   </div>
   <div class="wrap">
@@ -475,7 +476,7 @@
     <p class="eyebrow">Citation</p>
     <h2>Citation and license</h2>
     <div class="cite">
-      <div class="panel"><b>Paper</b><p>In preparation.</p></div>
+      <div class="panel"><b>Paper</b><p>Submitted to <i>Journal of Geophysical Research: Planets</i>. The preprint is on ESS Open Archive:</p><p class="ref">Mitchell, W. H., Stucky de Quay, G., Goudge, T. A., Li, E., Quayum, R., Freeman, W. T., &amp; Perron, J. T. (2026). MESA: Mars Elevation from Shading and Altimetry. <i>ESS Open Archive</i>. <a href="https://doi.org/10.22541/essoar.15013216/v1">doi.org/10.22541/essoar.15013216/v1</a></p></div>
       <div class="panel"><b>Code and model</b><p>The source code and trained model weights are at <a href="https://github.com/planetarydems/mesa">github.com/planetarydems/mesa</a> under the MIT License. Version 1.0.0 is archived on Zenodo, <a href="https://doi.org/10.5281/zenodo.24697130">doi.org/10.5281/zenodo.24697130</a>.</p></div>
       <div class="panel"><b>License</b><p><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. MESA is a derived product made at MIT. The input data (MRO CTX images, MOLA altimetry) are NASA Planetary Data System products in the public domain.</p></div>
     </div>
@@ -489,7 +490,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202611301817';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202612021539';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
