@@ -265,12 +265,18 @@ export async function createViewer(container, base, opts = {}) {
       anim = null; surface = x >= 0.5 ? 'mola' : 'mesa'; terrain.morphTargetInfluences[0] = skirt.morphTargetInfluences[0] = x;
       if (drape === 'color') { mat.map = surface === 'mola' ? texCl : texCm; mat.needsUpdate = true; }
     },
-    setExaggeration(x) { const t = controls.target.clone(); ve = x; applyVE(); camera.position.add(controls.target.clone().sub(t)); },
+    // Keep the orbit point over the same ground (its height scales with the exaggeration) and move the camera with it,
+    // so the scene stretches vertically without the view jumping to the block centre.
+    setExaggeration(x) {
+      const t0 = controls.target.clone(), t1 = new THREE.Vector3(t0.x, t0.y * x / ve, t0.z);
+      ve = x; block.scale.y = ve; controls.target.copy(t1); camera.position.add(t1.sub(t0));
+    },
     get exaggeration() { return ve; },
     setAutoRotate(b) { controls.autoRotate = b; },
     setLight(sunI, ambI) { sun.intensity = sunI; amb.intensity = ambI; },
     capture,
-    dispose() { running = false; ro.disconnect(); renderer.setAnimationLoop(null); renderer.dispose(); geo.dispose(); sgeo.dispose();
-      [texCtx, texCm, texCl].forEach((t) => t.dispose()); renderer.domElement.remove(); },
+    dispose() { running = false; ro.disconnect(); renderer.setAnimationLoop(null); controls.dispose(); geo.dispose(); sgeo.dispose();
+      bottom.geometry.dispose(); [mat, skirt.material, bottom.material].forEach((x) => x.dispose());
+      [texCtx, texCm, texCl].forEach((t) => t.dispose()); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
   };
 }

@@ -92,7 +92,7 @@
   .media .tag { position: absolute; top: 12px; padding: 4px 9px; border-radius: 5px; background: rgba(12,14,17,0.72); color: #fff; font: 600 13px/1.2 var(--body); pointer-events: none; }
   .media .tag.l { left: 12px; } .media .tag.r { right: 12px; }
   .media .zleg { position: absolute; right: 12px; bottom: 12px; width: min(240px, 42%); padding: 7px 10px 6px; border-radius: 7px; background: rgba(12,14,17,0.72); color: #fff; font: 12px/1.2 var(--body); pointer-events: none; }
-  .media .zleg.top { top: 12px; bottom: auto; }
+  .media .zleg.at-top { top: 12px; bottom: auto; }
   .media .zleg .zbar { height: 9px; border-radius: 3px; background: linear-gradient(90deg, #7f7184, #899acf, #7bbed3, #80d6ad, #b3db84, #d4c683, #daa278, #c77e6b, #a06b6a); }
   .media .zleg .zends { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-variant-numeric: tabular-nums; }
   .media .zleg .zends span:nth-child(2) { color: var(--night-muted); }
@@ -114,7 +114,8 @@
   .seg.light button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .gl-tools { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: rgba(12,14,17,0.75); padding: 8px 10px; border-radius: 8px; }
   .gl-tools label { color: var(--night-muted); font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
-  .gl-tools input[type=range] { width: 90px; accent-color: #6aa0f0; position: static; opacity: 1; }
+  .gl-tools input[type=range] { width: 90px; height: auto; accent-color: #6aa0f0; position: static; opacity: 1; cursor: pointer; }
+  .gl-tools output { min-width: 2.4em; color: #fff; font-variant-numeric: tabular-nums; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chips button { background: transparent; color: var(--night-muted); border: 1px solid var(--night-line); border-radius: 99px; padding: 6px 13px; font: 500 13.5px/1.2 var(--body); cursor: pointer; }
   .chips button[aria-pressed="true"] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
@@ -490,7 +491,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202612021554';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202612032203';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
@@ -528,9 +529,15 @@ function zleg() {
   return cur.zr ? `<div class="zleg" aria-label="Elevation from ${fmtZ(cur.zr[0])} to ${fmtZ(cur.zr[1])} m"><div class="zbar"></div>
     <div class="zends"><span>${fmtZ(cur.zr[0])}</span><span>elevation (m)</span><span>${fmtZ(cur.zr[1])}</span></div></div>` : '';
 }
+let gen = 0, mode = 'compare';   // gen: a newer compare() or interactive() call supersedes a terrain load still in flight
+function where(ve) {
+  $('s-where').textContent = `${fmtLat(cur.lat)} ${fmtLon(cur.lon)} · window ${cur.window_km[0]} × ${cur.window_km[1]} km · vertical exaggeration ${ve}×`;
+}
+function dropViewer() { if (viewer) { viewer.dispose(); viewer = null; } }
 function compare() {
+  gen++; dropViewer();
   const d = pressed('c-drape'), m = $('media');
-  if (viewer) { viewer.dispose(); viewer = null; }
+  where(cur.ve);                                     // the still views are rendered at the site's exaggeration
   const what = { ctx: 'CTX image on', relief: 'relief of', color: 'color elevation of' }[d];
   m.innerHTML = `<img src="${im(`img/${cur.view}_mesa_${d}.jpg`)}" alt="${esc(cur.title)}, ${what} MESA">
     <img class="over" src="${im(`img/${cur.view}_mola_${d}.jpg`)}" alt="${esc(cur.title)}, ${what} MOLA">
@@ -540,35 +547,46 @@ function compare() {
   m.querySelector('input').addEventListener('input', (e) => m.style.setProperty('--x', `${e.target.value}%`));
 }
 async function interactive() {
-  const m = $('media');
+  const my = ++gen, site = cur, m = $('media');
+  dropViewer();
   m.innerHTML = '<div class="gl"></div><div class="loading">Loading terrain…</div>';
-  viewerMod = viewerMod || window.MESA3D || await import(withV('./viewer/mesa3d.js'));
-  if (viewer) viewer.dispose();
-  viewer = await viewerMod.createViewer(m.querySelector('.gl'), `viewer/sites/${cur.site}/`, { files: EMBED && EMBED.viewer[cur.site], v: BUILD });
+  let v;
+  try {
+    viewerMod = viewerMod || window.MESA3D || await import(withV('./viewer/mesa3d.js'));
+    if (my !== gen) return;
+    v = await viewerMod.createViewer(m.querySelector('.gl'), `viewer/sites/${site.site}/`, { files: EMBED && EMBED.viewer[site.site], v: BUILD });
+  } catch (err) {
+    if (my === gen) m.querySelector('.loading').textContent = 'The interactive view could not be loaded.';
+    console.error(err); return;
+  }
+  if (my !== gen) { v.dispose(); return; }           // another site or view was chosen while this terrain loaded
+  viewer = v;
   m.querySelector('.loading').remove();
   m.insertAdjacentHTML('beforeend', `<div class="gl-tools">
     <div class="seg" id="g-surf"><button data-v="mesa" aria-pressed="true">MESA</button><button data-v="mola" aria-pressed="false">MOLA</button></div>
-    <div class="seg" id="g-drape"><button data-v="color" aria-pressed="true">Elevation</button><button data-v="ctx" aria-pressed="false">Image</button><button data-v="relief" aria-pressed="false">Relief</button></div>
-    <label>Vertical <input id="g-ve" type="range" min="1" max="6" step="0.5" value="${viewer.exaggeration}"></label></div>`);
-  seg('g-surf', (v) => viewer.setSurface(v));
-  m.insertAdjacentHTML('beforeend', zleg());
-  const leg = m.querySelector('.zleg'); if (leg) leg.classList.add('top');
-  viewer.setDrape('color');
-  seg('g-drape', (v) => { viewer.setDrape(v); if (leg) leg.style.display = v === 'color' ? '' : 'none'; });
-  $('g-ve').addEventListener('input', (e) => viewer.setExaggeration(+e.target.value));
+    <label>Vertical <input id="g-ve" type="range" min="1" max="6" step="0.5" value="${v.exaggeration}" aria-label="Vertical exaggeration"><output id="g-ve-v">${v.exaggeration}×</output></label></div>${zleg()}`);
+  const leg = m.querySelector('.zleg'); if (leg) leg.classList.add('at-top');
+  seg('g-surf', (s) => v.setSurface(s));
+  $('g-ve').addEventListener('input', (e) => { const x = +e.target.value; v.setExaggeration(x); $('g-ve-v').textContent = `${x}×`; where(x); });
+  drape3d(); where(v.exaggeration);
+}
+function drape3d() {                                 // the drape buttons under the view drive the 3-D view too
+  const d = pressed('c-drape'), leg = $('media').querySelector('.zleg');
+  if (viewer) viewer.setDrape(d);
+  if (leg) leg.style.display = d === 'color' ? '' : 'none';
 }
 function show() {
   $('s-name').textContent = cur.title;
-  $('s-where').textContent = `${fmtLat(cur.lat)} ${fmtLon(cur.lon)} · window ${cur.window_km[0]} × ${cur.window_km[1]} km · vertical exaggeration ${cur.ve}×`;
+  where(cur.ve);
   $('s-cap').textContent = cur.caption;
   const has3d = !!cur.viewer;
   $('c-mode').children[1].disabled = !has3d;
   $('c-mode').children[1].title = has3d ? '' : 'Interactive view in preparation for this site';
-  if (pressed('c-mode') === '3d' && has3d) interactive();
-  else { for (const b of $('c-mode').children) b.setAttribute('aria-pressed', b.dataset.v === 'compare'); compare(); }
+  if (mode === '3d' && !has3d) { mode = 'compare'; for (const b of $('c-mode').children) b.setAttribute('aria-pressed', b.dataset.v === 'compare'); }
+  if (mode === '3d') interactive(); else compare();
 }
-seg('c-drape', () => { if (pressed('c-mode') === 'compare') compare(); });
-seg('c-mode', (v) => (v === '3d' ? interactive() : compare()));
+seg('c-drape', () => (mode === 'compare' ? compare() : drape3d()));
+seg('c-mode', (v) => { if (v !== mode) { mode = v; show(); } });
 renderThemes(); renderSites(); show();
 
 // ---------------- area builder + code ----------------
