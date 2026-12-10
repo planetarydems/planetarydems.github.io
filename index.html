@@ -124,8 +124,6 @@
   .bodytabs button[aria-selected="true"] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
   .bodytabs button[aria-selected="true"] span { color: var(--night); opacity: .75; }
   .bodytabs button:focus-visible { outline: 2px solid #6aa0f0; outline-offset: 2px; }
-  .explore .callout.moon-note { background: rgba(255,255,255,0.04); border-color: var(--night-line); color: var(--night-muted); max-width: 80ch; }
-  .explore .callout.moon-note b { color: var(--night-ink); font-weight: 600; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chips button { background: transparent; color: var(--night-muted); border: 1px solid var(--night-line); border-radius: 99px; padding: 6px 13px; font: 500 13.5px/1.2 var(--body); cursor: pointer; }
   .chips button[aria-pressed="true"] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
@@ -265,8 +263,7 @@
     <h2 id="ex-h">Perspective views at 18 m</h2>
     <div id="ex-lede">
     <p class="lede" data-body="mars">In each view, MESA (left of the divider) is compared with the MOLA gridded DEM (right). In the elevation view, both surfaces are colored by height above the MOLA areoid on one color scale. In the relief view, both surfaces are rendered with shading from the elevation model. In the CTX view, the CTX images used for the MESA prediction are draped over both surfaces. The divider is moved by dragging.</p>
-    <p class="lede" data-body="moon" hidden>LESA (Lunar Elevation from Shading and Altimetry) is the MESA method applied to the Moon. Elevation on a 4&nbsp;m grid is predicted from Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images with a neural network and leveled to LOLA laser altimetry. In each view, LESA (left of the divider) is compared with SLDEM2015 (right), the 59&nbsp;m DEM made from LOLA altimetry and SELENE (Kaguya) Terrain Camera stereo images. In the elevation view, both surfaces are colored by height above the 1,737.4&nbsp;km lunar sphere on one color scale. In the relief view, both surfaces are rendered with shading from the elevation model. In the NAC view, the LOLA-registered NAC images used for the LESA prediction are draped over both surfaces. The divider is moved by dragging.</p>
-    <p class="callout moon-note" data-body="moon" hidden><b>In development.</b> These regional LESA DEMs were made in December 2026 and are not yet released. At ten sites with NAC stereo DEMs not used in training, LESA heights are closer to the stereo DEMs than SLDEM2015 heights. Relief at wavelengths of 64&nbsp;m and longer is reproduced; finer detail on the 4&nbsp;m grid is not yet verified.</p>
+    <p class="lede" data-body="moon" hidden>LESA (Lunar Elevation from Shading and Altimetry) is the MESA method applied to the Moon, with Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images and LOLA laser altimetry. LESA is in development. In each view, LESA (left of the divider) is compared with SLDEM2015 (right). In the NAC view, NAC images are draped over both surfaces. The divider is moved by dragging.</p>
     </div>
     <div class="stage">
       <div class="media" id="media"></div>
@@ -511,7 +508,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202612101023';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202612101038';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
