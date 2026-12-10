@@ -1,0 +1,73 @@
+{
+ "key": "moon_apollo17",
+ "title": "Apollo 17 landing site",
+ "lon": 30.8,
+ "lat": 20.2,
+ "width_km": 16.0,
+ "height_km": 11.0,
+ "mesh": {
+  "cols": 1536,
+  "rows": 1056,
+  "px_m": 10.416666666666666
+ },
+ "zmin": -2935.0,
+ "zmax": -1224.0,
+ "dem_px_m": 4,
+ "tex": {
+  "cols": 4000,
+  "rows": 2750,
+  "px_m": 4.0,
+  "full_cols": 4000,
+  "full_px_m": 4
+ },
+ "color_range": [
+  -2818.9357983398436,
+  -1449.6778552246094
+ ],
+ "fill_share": 0.0,
+ "frames": [
+  {
+   "id": "M1096286491",
+   "share": 0.5644,
+   "inc": 72.33635929020025
+  },
+  {
+   "id": "M1096293636",
+   "share": 0.2976,
+   "inc": 72.88346725169063
+  },
+  {
+   "id": "M1279905938",
+   "share": 0.138,
+   "inc": 59.41145284085713
+  }
+ ],
+ "product": "LESA regional DEM Ep030_Np20 (regional_57feb1574451703d, candidate final_20261207T233911_n100), cut at 4 m",
+ "mola": "SLDEM2015 512 ppd (59 m), as distributed, cubic",
+ "checks": {
+  "tex_valid_frames": 1.0,
+  "tex_filled_from_hillshade": 0.0,
+  "sun_az": 260,
+  "sun_alt": 19.284863550094116,
+  "sun_fit_r": 0.6402529579039464,
+  "tex_vs_dem_shift_m": [
+   -1.768627621637279,
+   0.2992449163220954
+  ],
+  "tex_vs_dem_resp": 0.5672982903374566
+ },
+ "body": "moon",
+ "image": "LRO NAC mosaic, LOLA-registered (NASA/GSFC/Arizona State University)",
+ "tex_stretch": [
+  4.0,
+  233.0
+ ],
+ "view": {
+  "az": 150,
+  "el": 32,
+  "dist": 0.85,
+  "te": 0,
+  "tn": 0,
+  "ve": 3.5
+ }
+}

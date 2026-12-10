@@ -1,0 +1,63 @@
+{
+ "key": "moon_ina",
+ "title": "Ina",
+ "lon": 5.3,
+ "lat": 18.66,
+ "width_km": 6.0,
+ "height_km": 4.5,
+ "mesh": {
+  "cols": 1500,
+  "rows": 1125,
+  "px_m": 4.0
+ },
+ "zmin": -341.0,
+ "zmax": -248.0,
+ "dem_px_m": 4,
+ "tex": {
+  "cols": 1500,
+  "rows": 1125,
+  "px_m": 4.0,
+  "full_cols": 1500,
+  "full_px_m": 4
+ },
+ "color_range": [
+  -328.0551760864258,
+  -267.3901309204102
+ ],
+ "fill_share": 0.0,
+ "frames": [
+  {
+   "id": "M1138873574",
+   "share": 1.0,
+   "inc": 65.77175831477491
+  }
+ ],
+ "product": "LESA regional DEM Ep005_Np15 (regional_0e1a439e041f7765, candidate final_20261207T162511_n100), cut at 4 m",
+ "mola": "SLDEM2015 512 ppd (59 m), as distributed, cubic",
+ "checks": {
+  "tex_valid_frames": 1.0,
+  "tex_filled_from_hillshade": 0.0,
+  "sun_az": 104.0,
+  "sun_alt": 24.228241685225086,
+  "sun_fit_r": 0.5930997600099143,
+  "tex_vs_dem_shift_m": [
+   -4.193151307498738,
+   1.3603343134723218
+  ],
+  "tex_vs_dem_resp": 0.7146525121527778
+ },
+ "body": "moon",
+ "image": "LRO NAC mosaic, LOLA-registered (NASA/GSFC/Arizona State University)",
+ "tex_stretch": [
+  35.0,
+  149.0
+ ],
+ "view": {
+  "az": 355,
+  "el": 32,
+  "dist": 0.85,
+  "te": 0,
+  "tn": 0,
+  "ve": 5.0
+ }
+}

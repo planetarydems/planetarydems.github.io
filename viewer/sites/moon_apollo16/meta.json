@@ -1,0 +1,88 @@
+{
+ "key": "moon_apollo16",
+ "title": "Apollo 16 landing site",
+ "lon": 15.5,
+ "lat": -8.97,
+ "width_km": 16.0,
+ "height_km": 12.0,
+ "mesh": {
+  "cols": 1536,
+  "rows": 1152,
+  "px_m": 10.416666666666666
+ },
+ "zmin": -211.0,
+ "zmax": 582.0,
+ "dem_px_m": 4,
+ "tex": {
+  "cols": 4000,
+  "rows": 3000,
+  "px_m": 4.0,
+  "full_cols": 4000,
+  "full_px_m": 4
+ },
+ "color_range": [
+  -83.23382087707519,
+  516.985659790039
+ ],
+ "fill_share": 0.0,
+ "frames": [
+  {
+   "id": "M181073012",
+   "share": 0.6367,
+   "inc": 68.5199493491155
+  },
+  {
+   "id": "M1384556502",
+   "share": 0.1672,
+   "inc": 51.62643327970002
+  },
+  {
+   "id": "M1114063911",
+   "share": 0.1146,
+   "inc": 43.91980140983573
+  },
+  {
+   "id": "M1096394250",
+   "share": 0.043,
+   "inc": 70.80464016464005
+  },
+  {
+   "id": "M192846075",
+   "share": 0.0206,
+   "inc": 71.36338714079365
+  },
+  {
+   "id": "M102064759",
+   "share": 0.0179,
+   "inc": 80.98792658080002
+  }
+ ],
+ "product": "LESA regional DEM Ep015_N-10 (regional_a350019cf6184b3b, candidate final_20261207T214912_n100), cut at 4 m",
+ "mola": "SLDEM2015 512 ppd (59 m), as distributed, cubic",
+ "checks": {
+  "tex_valid_frames": 1.0,
+  "tex_filled_from_hillshade": 0.0,
+  "sun_az": 275,
+  "sun_alt": 26.74403059558297,
+  "sun_fit_r": 0.5557374992892996,
+  "tex_vs_dem_shift_m": [
+   2.2621959773650815,
+   10.811893477120975
+  ],
+  "tex_vs_dem_resp": 0.6054530467936198
+ },
+ "body": "moon",
+ "image": "LRO NAC mosaic, LOLA-registered (NASA/GSFC/Arizona State University)",
+ "tex_stretch": [
+  4.0,
+  93.0
+ ],
+ "view": {
+  "az": 350,
+  "el": 34,
+  "dist": 0.85,
+  "te": 0,
+  "tn": 0,
+  "ve": 3
+ }
+}

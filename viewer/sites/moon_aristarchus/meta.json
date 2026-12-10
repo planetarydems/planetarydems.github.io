@@ -1,0 +1,108 @@
+{
+ "key": "moon_aristarchus",
+ "title": "Aristarchus crater",
+ "lon": -47.45,
+ "lat": 23.72,
+ "width_km": 48.0,
+ "height_km": 38.004,
+ "mesh": {
+  "cols": 1536,
+  "rows": 1216,
+  "px_m": 31.25
+ },
+ "zmin": -3312.0,
+ "zmax": 519.0,
+ "dem_px_m": 12,
+ "tex": {
+  "cols": 4096,
+  "rows": 3243,
+  "px_m": 11.71875,
+  "full_cols": 8000,
+  "full_px_m": 6
+ },
+ "color_range": [
+  -3252.573000488281,
+  442.89304077148427
+ ],
+ "fill_share": 0.0,
+ "frames": [
+  {
+   "id": "M181481079",
+   "share": 0.2467,
+   "inc": 65.10533383643453
+  },
+  {
+   "id": "M181488224",
+   "share": 0.2418,
+   "inc": 65.02764553337235
+  },
+  {
+   "id": "M1096800850",
+   "share": 0.1596,
+   "inc": 67.8394681453372
+  },
+  {
+   "id": "M1096807995",
+   "share": 0.1346,
+   "inc": 68.3527026867713
+  },
+  {
+   "id": "M1142752984",
+   "share": 0.1069,
+   "inc": 70.64908848996014
+  },
+  {
+   "id": "M1234573987",
+   "share": 0.0721,
+   "inc": 66.31461223968245
+  },
+  {
+   "id": "M1127440964",
+   "share": 0.0167,
+   "inc": 69.55430441959594
+  },
+  {
+   "id": "M1354457382",
+   "share": 0.0166,
+   "inc": 63.24468084219265
+  },
+  {
+   "id": "M104826902",
+   "share": 0.0044,
+   "inc": 53.14783666043086
+  },
+  {
+   "id": "M1512708825",
+   "share": 0.0006,
+   "inc": 72.22729257425857
+  }
+ ],
+ "product": "LESA regional DEM E-050_Np20 (regional_520dfb6c84ded257, candidate final_20261205T040906_n100), cut at 12 m",
+ "mola": "SLDEM2015 512 ppd (59 m), as distributed, cubic",
+ "checks": {
+  "tex_valid_frames": 1.0,
+  "tex_filled_from_hillshade": 0.0,
+  "sun_az": 259.0,
+  "sun_alt": 23.365320097022447,
+  "sun_fit_r": 0.7436490882018574,
+  "tex_vs_dem_shift_m": [
+   -1.9139261830096075,
+   -3.836316860521947
+  ],
+  "tex_vs_dem_resp": 0.6554340710449219
+ },
+ "body": "moon",
+ "image": "LRO NAC mosaic, LOLA-registered (NASA/GSFC/Arizona State University)",
+ "tex_stretch": [
+  7.0,
+  255.0
+ ],
+ "view": {
+  "az": 150,
+  "el": 32,
+  "dist": 0.85,
+  "te": 0,
+  "tn": 0,
+  "ve": 2.5
+ }
+}

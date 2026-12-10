@@ -1358,5 +1358,131 @@
    -2990,
    -1330
   ]
+ },
+ {
+  "view": "moon_apollo17_view",
+  "site": "moon_apollo17",
+  "title": "Apollo 17 landing site",
+  "caption": "The Taurus-Littrow valley, where Apollo 17 landed in December 1972, between the North and South Massifs, seen from the south-southeast.",
+  "ve": 3.5,
+  "lat": 20.2,
+  "lon": 30.8,
+  "window_km": [
+   16.0,
+   11.0
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Landing sites",
+  "zr": [
+   -2820,
+   -1450
+  ],
+  "body": "moon"
+ },
+ {
+  "view": "moon_apollo16_view",
+  "site": "moon_apollo16",
+  "title": "Apollo 16 landing site",
+  "caption": "The Descartes highlands around the Apollo 16 landing site (1972), with North Ray crater in front and Stone Mountain behind, seen from the north.",
+  "ve": 3,
+  "lat": -8.97,
+  "lon": 15.5,
+  "window_km": [
+   16.0,
+   12.0
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Landing sites",
+  "zr": [
+   -80,
+   520
+  ],
+  "body": "moon"
+ },
+ {
+  "view": "moon_theophilus_view",
+  "site": "moon_theophilus",
+  "title": "Theophilus crater",
+  "caption": "The central peaks of Theophilus, a 100 km impact crater on the edge of Mare Nectaris, seen from the south-southeast.",
+  "ve": 2.5,
+  "lat": -11.45,
+  "lon": 26.35,
+  "window_km": [
+   40.0,
+   30.0
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Craters",
+  "zr": [
+   -4800,
+   -2480
+  ],
+  "body": "moon"
+ },
+ {
+  "view": "moon_aristarchus_view",
+  "site": "moon_aristarchus",
+  "title": "Aristarchus crater",
+  "caption": "Aristarchus, a young 40 km impact crater with terraced walls and a central peak, seen from the south-southeast.",
+  "ve": 2.5,
+  "lat": 23.72,
+  "lon": -47.45,
+  "window_km": [
+   48.0,
+   38.0
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Craters",
+  "zr": [
+   -3250,
+   440
+  ],
+  "body": "moon"
+ },
+ {
+  "view": "moon_marius_view",
+  "site": "moon_marius",
+  "title": "Marius Hills",
+  "caption": "Volcanic domes and cones of the Marius Hills in Oceanus Procellarum, seen from the north-northwest.",
+  "ve": 4.0,
+  "lat": 13.55,
+  "lon": -56.45,
+  "window_km": [
+   32.0,
+   24.0
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Volcanic features",
+  "zr": [
+   -1640,
+   -890
+  ],
+  "body": "moon"
+ },
+ {
+  "view": "moon_ina_view",
+  "site": "moon_ina",
+  "title": "Ina",
+  "caption": "Ina, a 3 km depression with smooth mounds on its floor, at the summit of a low volcanic shield, seen from the north.",
+  "ve": 5.0,
+  "lat": 18.66,
+  "lon": 5.3,
+  "window_km": [
+   6.0,
+   4.5
+  ],
+  "rendered": true,
+  "viewer": true,
+  "theme": "Volcanic features",
+  "zr": [
+   -330,
+   -270
+  ],
+  "body": "moon"
  }
 ]

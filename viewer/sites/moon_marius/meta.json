@@ -1,0 +1,98 @@
+{
+ "key": "moon_marius",
+ "title": "Marius Hills",
+ "lon": -56.45,
+ "lat": 13.55,
+ "width_km": 32.0,
+ "height_km": 24.0,
+ "mesh": {
+  "cols": 1536,
+  "rows": 1152,
+  "px_m": 20.833333333333332
+ },
+ "zmin": -2231.0,
+ "zmax": -793.0,
+ "dem_px_m": 8,
+ "tex": {
+  "cols": 4096,
+  "rows": 3072,
+  "px_m": 7.8125,
+  "full_cols": 8000,
+  "full_px_m": 4
+ },
+ "color_range": [
+  -1637.9028564453124,
+  -890.4658184814454
+ ],
+ "fill_share": 0.0,
+ "frames": [
+  {
+   "id": "M1108646684",
+   "share": 0.2868,
+   "inc": 72.02504381150757
+  },
+  {
+   "id": "M1465942044",
+   "share": 0.2399,
+   "inc": 62.62089122915231
+  },
+  {
+   "id": "M1169892248",
+   "share": 0.1491,
+   "inc": 70.39356125906379
+  },
+  {
+   "id": "M1244032947",
+   "share": 0.1316,
+   "inc": 52.88486485157917
+  },
+  {
+   "id": "M1108639536",
+   "share": 0.0748,
+   "inc": 72.63997507087147
+  },
+  {
+   "id": "M1244039997",
+   "share": 0.0596,
+   "inc": 53.08012897393898
+  },
+  {
+   "id": "M129662645",
+   "share": 0.0522,
+   "inc": 59.32918785810933
+  },
+  {
+   "id": "M193332423",
+   "share": 0.006,
+   "inc": 75.46029080775921
+  }
+ ],
+ "product": "LESA regional DEM E-060_Np10 (regional_35b935e7a41ec383, candidate final_20261206T232400_n100), cut at 8 m",
+ "mola": "SLDEM2015 512 ppd (59 m), as distributed, cubic",
+ "checks": {
+  "tex_valid_frames": 1.0,
+  "tex_filled_from_hillshade": 0.0,
+  "sun_az": 94.0,
+  "sun_alt": 24.71853796646947,
+  "sun_fit_r": 0.752673080026753,
+  "tex_vs_dem_shift_m": [
+   -4.693684680965816,
+   4.756535984965012
+  ],
+  "tex_vs_dem_resp": 0.689088303894043
+ },
+ "body": "moon",
+ "image": "LRO NAC mosaic, LOLA-registered (NASA/GSFC/Arizona State University)",
+ "tex_stretch": [
+  9.0,
+  245.0
+ ],
+ "view": {
+  "az": 345,
+  "el": 32,
+  "dist": 0.85,
+  "te": 0,
+  "tn": 0,
+  "ve": 4.0
+ }
+}
