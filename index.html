@@ -116,13 +116,15 @@
   .gl-tools label { color: var(--night-muted); font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
   .gl-tools input[type=range] { width: 90px; height: auto; accent-color: #6aa0f0; position: static; opacity: 1; cursor: pointer; }
   .gl-tools output { min-width: 2.4em; color: #fff; font-variant-numeric: tabular-nums; }
-  .bodytabs { display: flex; gap: 10px; margin: 0 0 26px; }
+  [data-body][hidden] { display: none !important; }
+  .bodybar { padding-block: 2px 16px; }
+  .bodytabs { display: flex; gap: 10px; }
   .bodytabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: 0 1 240px; min-width: 0; padding: 10px 16px 11px; border: 1px solid var(--night-line); border-radius: 9px;
     background: transparent; color: var(--night-ink); font: inherit; text-align: left; cursor: pointer; }
   .bodytabs button b { font: 700 19px/1.15 var(--display); font-stretch: 112%; }
   .bodytabs button span { font: 12.5px/1.3 var(--mono); color: var(--night-muted); }
-  .bodytabs button[aria-selected="true"] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
-  .bodytabs button[aria-selected="true"] span { color: var(--night); opacity: .75; }
+  .bodytabs button[aria-pressed="true"] { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
+  .bodytabs button[aria-pressed="true"] span { color: var(--night); opacity: .75; }
   .bodytabs button:focus-visible { outline: 2px solid #6aa0f0; outline-offset: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .chips button { background: transparent; color: var(--night-muted); border: 1px solid var(--night-line); border-radius: 99px; padding: 6px 13px; font: 500 13.5px/1.2 var(--body); cursor: pointer; }
@@ -232,9 +234,15 @@
 <div class="night">
   <div class="wrap top">
     <a class="brand" href="#top">planetary<span>dems</span></a>
-    <nav aria-label="Sections"><a href="#explore">Sites</a><a href="#moon">Moon</a><a href="#data">Data access</a><a href="#accuracy">Accuracy</a><a href="#cite">Citation</a><a href="contributors.html">Contributors</a></nav>
+    <nav aria-label="Sections"><a href="#explore">Sites</a><a href="#data" data-body="mars">Data access</a><a href="#accuracy" data-body="mars">Accuracy</a><a href="#cite" data-body="mars">Citation</a><a href="contributors.html">Contributors</a></nav>
   </div>
-  <div class="hero" id="top">
+  <div class="wrap bodybar" id="top">
+    <div class="bodytabs" id="bodytabs" role="group" aria-label="Planetary body">
+      <button data-b="mars" aria-pressed="true"><b>Mars</b><span>MESA · 18 m</span></button>
+      <button data-b="moon" aria-pressed="false"><b>Moon</b><span>LESA · in development</span></button>
+    </div>
+  </div>
+  <div class="hero" data-body="mars">
     <img src="img/hero.jpg" data-src="img/hero.jpg" alt="The delta of Jezero crater in 3-D, CTX images draped on the MESA elevation model, seen from the east">
     <p class="hero-cap">Jezero crater delta. CTX image draped on MESA, vertical exaggeration 4×.</p>
     <div class="hero-text"><div class="wrap">
@@ -245,7 +253,18 @@
       <div class="cta"><a class="btn primary" href="#data">Data access</a><a class="btn" href="#explore">Site gallery</a><a class="btn" href="https://doi.org/10.22541/essoar.15013216/v1">Preprint</a></div>
     </div></div>
   </div>
-  <div class="wrap">
+  <div class="hero" data-body="moon" hidden>
+    <img data-src="img/hero_moon.jpg" loading="lazy" alt="Aristarchus crater on the Moon in 3-D, NAC images draped on the LESA elevation model, seen from the south-southeast">
+    <p class="hero-cap">Aristarchus crater. NAC images draped on LESA, vertical exaggeration 2.5×.</p>
+    <div class="hero-text"><div class="wrap">
+      <p class="eyebrow" style="color:var(--night-muted)">Moon · in development</p>
+      <h1>LESA</h1>
+      <p class="expansion">Lunar Elevation from Shading and Altimetry</p>
+      <p class="lead">LESA is the MESA method applied to the Moon, with Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images and LOLA laser altimetry. LESA is in development.</p>
+      <div class="cta"><a class="btn primary" href="#explore">Site gallery</a></div>
+    </div></div>
+  </div>
+  <div class="wrap" data-body="mars">
     <div class="stats">
       <div class="stat"><div class="v">18 m</div><div class="l">grid spacing. <b>MOLA: 463 m</b></div></div>
       <div class="stat"><div class="v">8.5 m</div><div class="l">median error of the released DEM against 618 independent HiRISE DEMs. <b>MOLA: 18.0 m</b></div></div>
@@ -254,16 +273,11 @@
     </div>
   </div>
   <section class="explore" id="explore"><div class="wrap">
-    <div class="bodytabs" id="bodytabs" role="tablist" aria-label="Planetary body">
-      <button role="tab" id="tab-mars" data-b="mars" aria-selected="true" aria-controls="explore-panel"><b>Mars</b><span>MESA · 18 m</span></button>
-      <button role="tab" id="tab-moon" data-b="moon" aria-selected="false" aria-controls="explore-panel" tabindex="-1"><b>Moon</b><span>LESA · 4 m · in development</span></button>
-    </div>
-    <div id="explore-panel" role="tabpanel" aria-labelledby="tab-mars">
     <p class="eyebrow" style="color:var(--night-muted)" id="ex-eyebrow">Mars sites</p>
     <h2 id="ex-h">Perspective views at 18 m</h2>
     <div id="ex-lede">
     <p class="lede" data-body="mars">In each view, MESA (left of the divider) is compared with the MOLA gridded DEM (right). In the elevation view, both surfaces are colored by height above the MOLA areoid on one color scale. In the relief view, both surfaces are rendered with shading from the elevation model. In the CTX view, the CTX images used for the MESA prediction are draped over both surfaces. The divider is moved by dragging.</p>
-    <p class="lede" data-body="moon" hidden>LESA (Lunar Elevation from Shading and Altimetry) is the MESA method applied to the Moon, with Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images and LOLA laser altimetry. LESA is in development. In each view, LESA (left of the divider) is compared with SLDEM2015 (right). In the NAC view, NAC images are draped over both surfaces. The divider is moved by dragging.</p>
+    <p class="lede" data-body="moon" hidden>In each view, LESA (left of the divider) is compared with SLDEM2015 (right). In the NAC view, NAC images are draped over both surfaces. The divider is moved by dragging.</p>
     </div>
     <div class="stage">
       <div class="media" id="media"></div>
@@ -278,12 +292,11 @@
     <div class="chips" id="themes" role="group" aria-label="Landform"></div>
     <div class="sites" id="sites"></div>
     <p class="legend-note" id="pending-note"></p>
-    </div>
   </div></section>
 </div>
 
 <main class="wrap">
-  <section class="read" id="data">
+  <section class="read" id="data" data-body="mars">
     <p class="eyebrow">Data access</p>
     <h2>Getting the data</h2>
     <p class="lede">MESA version 1 is distributed as Cloud-Optimized GeoTIFFs (COGs) in a public AWS bucket. No AWS account is needed. Three methods of access are described below.</p>
@@ -474,7 +487,7 @@
     </ul>
   </section>
 
-  <section class="read" id="accuracy">
+  <section class="read" id="accuracy" data-body="mars">
     <p class="eyebrow">Accuracy</p>
     <h2>Accuracy assessment</h2>
     <p class="lede">Test sites were withheld from training by location. HiRISE DEMs were produced from independent imagery with a different stereo pipeline. Errors are medians of the per-DEM mean absolute error of the product as delivered.</p>
@@ -490,7 +503,7 @@
       <figcaption>Three HiRISE DEMs of the test set, 8 km across. All panels are shown in place. Ridges, gullies, and dunes in the HiRISE DEMs are reproduced in MESA and are absent from MOLA. Color is elevation over a hillshade. Elevations are absolute in every panel.</figcaption></figure>
   </section>
 
-  <section class="read" id="cite">
+  <section class="read" id="cite" data-body="mars">
     <p class="eyebrow">Citation</p>
     <h2>Citation and license</h2>
     <div class="cite">
@@ -508,7 +521,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202612101038';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202612101110';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
@@ -531,7 +544,7 @@ const pressed = (id) => [...$(id).children].find((b) => b.getAttribute('aria-pre
 const BODY = {
   mars: { eyebrow: 'Mars sites', h: 'Perspective views at 18 m', a: 'MESA', ag: '18 m', b: 'MOLA', bg: '463 m', img: 'CTX image',
     themes: ['Fluvial valleys', 'Paleolakes', 'Deltas and fans', 'Layered deposits', 'Craters', 'Chaos and canyons', 'Volcanoes', 'Ice and wind', 'Tectonics', 'Landing sites'] },
-  moon: { eyebrow: 'Moon sites · LESA in development', h: 'Perspective views at 4 m', a: 'LESA', ag: '4 m', b: 'SLDEM2015', bg: '59 m', img: 'NAC image',
+  moon: { eyebrow: 'Moon sites', h: 'Perspective views at 4 m', a: 'LESA', ag: '4 m', b: 'SLDEM2015', bg: '59 m', img: 'NAC image',
     themes: ['Craters', 'Volcanic features', 'Landing sites'] },
 };
 const bodyOf = (s) => s.body || 'mars';
@@ -616,40 +629,36 @@ function show() {
 }
 seg('c-drape', () => (mode === 'compare' ? compare() : drape3d()));
 seg('c-mode', (v) => { if (v !== mode) { mode = v; show(); } });
-function setBody(b, focus = false) {
+// The switch at the top of the page picks the body: Mars shows MESA (introduction, numbers, gallery, data, accuracy,
+// citation); Moon shows LESA (a short introduction and the gallery). Elements carry data-body="mars" or "moon".
+const TITLE = { mars: document.title, moon: 'LESA | Lunar Elevation from Shading and Altimetry' };
+function setBody(b) {
   if (!BODY[b]) return;
   const changed = b !== body; body = b;
-  for (const t of $('bodytabs').children) {
-    const on = t.dataset.b === b;
-    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-    if (on) { $('explore-panel').setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
-  }
+  for (const t of $('bodytabs').children) t.setAttribute('aria-pressed', t.dataset.b === b);
+  for (const el of document.querySelectorAll('[data-body]')) el.hidden = el.dataset.body !== b;
+  for (const el of document.querySelectorAll(`[data-body="${b}"] img[data-src]:not([src])`)) el.src = im(el.dataset.src);
   $('ex-eyebrow').textContent = BODY[b].eyebrow; $('ex-h').textContent = BODY[b].h; $('c-img').textContent = BODY[b].img;
-  for (const p of $('ex-lede').querySelectorAll('[data-body]')) p.hidden = p.dataset.body !== b;
+  document.title = TITLE[b];
   if (changed || !cur || bodyOf(cur) !== b) { theme = 'All'; cur = inBody().find((s) => s.rendered); }
   renderThemes(); renderSites(); show();
 }
 $('bodytabs').addEventListener('click', (e) => {
-  const t = e.target.closest('button'); if (!t) return;
+  const t = e.target.closest('button'); if (!t || t.dataset.b === body) return;
   setBody(t.dataset.b);
-  history.replaceState(null, '', t.dataset.b === 'moon' ? '#moon' : '#explore');
+  history.replaceState(null, '', t.dataset.b === 'moon' ? '#moon' : location.pathname + location.search);
 });
-$('bodytabs').addEventListener('keydown', (e) => {           // arrow keys move between the tabs
-  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
-  const ts = [...$('bodytabs').children], i = ts.findIndex((t) => t.dataset.b === body), t = ts[(i + k + ts.length) % ts.length];
-  e.preventDefault(); setBody(t.dataset.b, true); history.replaceState(null, '', t.dataset.b === 'moon' ? '#moon' : '#explore');
+// #moon opens the Moon view; a link to a Mars-only section (#data, #accuracy, ...) switches back to Mars
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#moon') { setBody('moon'); return; }
+  const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (el && el.closest('[data-body]') && el.closest('[data-body]').hidden) { setBody('mars'); el.scrollIntoView(); }
 });
-function fromHash(scroll) {                                // #moon opens the Moon gallery (the "Moon" link in the header)
-  if (location.hash === '#moon') { setBody('moon'); if (scroll) $('explore').scrollIntoView(); return true; }
-  return false;
-}
-window.addEventListener('hashchange', () => fromHash(true));
-document.addEventListener('click', (e) => {                // the link also works when the address already ends in #moon
-  const a = e.target.closest('a[href="#moon"]'); if (!a) return;
-  e.preventDefault(); if (location.hash !== '#moon') history.pushState(null, '', '#moon');
-  setBody('moon'); $('explore').scrollIntoView();
+document.addEventListener('click', (e) => {                // in the Moon view, "Sites" links keep the #moon address
+  const a = e.target.closest('a[href="#explore"]'); if (!a || body !== 'moon') return;
+  e.preventDefault(); $('explore').scrollIntoView();
 });
-if (!fromHash(true)) { renderThemes(); renderSites(); show(); }
+if (location.hash === '#moon') setBody('moon'); else { renderThemes(); renderSites(); show(); }
 
 // ---------------- area builder + code ----------------
 const DEM = 'https://planetarydems.s3.us-west-2.amazonaws.com/mars/mesa/v1/dem/mesa_mars_dem_18m_v1.tif';
