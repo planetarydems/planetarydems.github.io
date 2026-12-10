@@ -260,7 +260,7 @@
       <p class="eyebrow" style="color:var(--night-muted)">Moon · in development</p>
       <h1>LESA</h1>
       <p class="expansion">Lunar Elevation from Shading and Altimetry</p>
-      <p class="lead">LESA is the MESA method applied to the Moon, with Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images and LOLA laser altimetry. LESA is in development.</p>
+      <p class="lead">LESA is a learned elevation model of the Moon using Lunar Reconnaissance Orbiter Narrow Angle Camera (NAC) images and LOLA laser altimetry. LESA is in development. Predictions are limited to a few sample sites at present.</p>
       <div class="cta"><a class="btn primary" href="#explore">Site gallery</a></div>
     </div></div>
   </div>
@@ -521,7 +521,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmtLat = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`, fmtLon = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
 // a standalone copy defines window.EMBED = {sites, tables, img: {path: dataURI}, viewer: {site: {file: dataURI}}}
 const EMBED = window.EMBED || null;
-const BUILD = '202612101110';                                   // set by build_site.py; new file addresses on every release
+const BUILD = '202612101203';                                   // set by build_site.py; new file addresses on every release
 const withV = (p) => (BUILD ? `${p}?v=${BUILD}` : p);
 const [SITES, T] = EMBED ? [EMBED.sites, EMBED.tables]
   : await Promise.all([fetch(withV('data/sites.json')).then((r) => r.json()), fetch(withV('data/tables.json')).then((r) => r.json())]);
